@@ -1,0 +1,37 @@
+# 환경 변수 및 API 키 (절대 업로드 금지)
+.env
+.env.*
+
+# 자소서 원문 데이터
+resumes/
+*.txt.resume
+personal_*.txt
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# 가상환경 (uv)
+.venv/
+venv/
+.python-version
+
+# uv lock (선택: 공유 시 포함 권장)
+# uv.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 빌드 산출물
+dist/
+build/
+*.egg-info/
