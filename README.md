@@ -1,25 +1,9 @@
 # Resume Helper — 나만의 자소서 도우미
 
-> AI 기반 자기소개서 분석·개선 CLI 도구  
-> 8주차 프롬프트 엔지니어링 미니 프로젝트
+## 프로젝트 소개
 
----
-
-## 프로젝트 개요
-
-OpenAI GPT + Agents SDK를 활용하여 자기소개서를 분석·개선해 주는 CLI 도우미입니다.  
-PCT 프롬프트 구조, 6대 결함 탐지, Triage→Specialist 라우팅, 다중 스타일 피드백을 제공합니다.
-
----
-
-## 기술 스택
-
-| 항목 | 내용 |
-|------|------|
-| LLM | OpenAI GPT-4o (메인) + Claude 주석 병기 |
-| Agent | openai-agents SDK (Triage + Specialist) |
-| 스키마 | Pydantic v2 (Structured Output) |
-| 환경 | Python 3.11+, uv |
+OpenAI GPT-4o와 Agents SDK를 활용한 자기소개서 분석·개선 CLI 도우미입니다.
+자기소개서를 입력하면 항목별 분석, 6대 결함 탐지, Few-shot 개선안을 제공하며, 5종의 피드백 스타일을 선택할 수 있습니다.
 
 ---
 
@@ -43,40 +27,35 @@ resume-helper/
 
 ---
 
-## 환경 설정 (다른 컴퓨터에서 처음 실행 시)
+## 환경 설정
 
-### 1. uv 설치 (없는 경우)
+### 1. 의존성 설치
+
+**uv 사용 (권장)**
 ```bash
-# macOS / Linux
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Windows (PowerShell)
-powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-### 2. 프로젝트 의존성 설치
-```bash
-cd resume-helper
 uv sync
 ```
 
-### 3. .env 파일 생성
+**pip 사용**
 ```bash
-# resume-helper/ 폴더 안에 .env 파일 생성
-echo "OPENAI_API_KEY=sk-your-api-key-here" > .env
+pip install openai openai-agents pydantic python-dotenv
 ```
 
----
+### 2. API 키 설정
 
-## 실행 방법
+프로젝트 루트에 `.env` 파일을 생성하고 OpenAI API 키를 입력합니다.
+
+```
+OPENAI_API_KEY=sk-your-api-key-here
+```
+
+### 3. 실행
 
 ```bash
 # uv 사용 (권장)
 uv run python resume_helper.py
 
-# 또는 가상환경 활성화 후
-source .venv/bin/activate      # macOS/Linux
-.venv\Scripts\activate         # Windows
+# 또는
 python resume_helper.py
 ```
 
@@ -100,7 +79,7 @@ python resume_helper.py
 
 | 키 | 이름 | 특징 |
 |----|------|------|
-| `formal` | 대기업 인사담당자 ★기본 | 논리·직무 적합성 엄격 평가 |
+| `formal` | 대기업 인사담당자 (기본값) | 논리·직무 적합성 엄격 평가 |
 | `creative` | 스타트업 컬처핏 | 개성·성장 가능성 중심 |
 | `technical` | SW 직무역량 분석가 | 기술 스택·NCS 키워드 분석 |
 | `mentor` | 취준생 멘토 | 격려 + 실행 가능한 피드백 |
@@ -139,3 +118,11 @@ python resume_helper.py
 - **Structured Output**: Pydantic 스키마로 출력 형식 제어
 - **system/user 역할 분리**: messages 배열 명시적 구성
 - **Triage → Specialist**: Agent 라우팅 구조
+
+---
+
+## 보안 주의사항
+
+- `.env` 파일에 API 키를 저장하며, 이 파일은 `.gitignore`에 포함되어 있어 Git에 업로드되지 않습니다.
+- API 키를 코드에 직접 하드코딩하지 마세요.
+- 자기소개서 원문 등 개인정보가 포함된 파일은 `resumes/` 폴더에 보관하고, 해당 경로도 `.gitignore`에 등록되어 있습니다.

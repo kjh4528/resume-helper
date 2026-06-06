@@ -16,10 +16,6 @@ __pycache__/
 # 가상환경 (uv)
 .venv/
 venv/
-.python-version
-
-# uv lock (선택: 공유 시 포함 권장)
-# uv.lock
 
 # IDE
 .vscode/

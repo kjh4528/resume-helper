@@ -76,7 +76,7 @@ def print_defect_report(result: DefectReport) -> None:
         print("우수 문장:")
         for s in result.clean_sentences:
             print(f"  - {s}")
-    print(f"\n⚡ 최우선 수정: {result.priority_fix}")
+    print(f"\n 최우선 수정: {result.priority_fix}")
     print_separator()
 
 
